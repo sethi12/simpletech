@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --st-navy: #101C32;
+  --st-navy-secondary: #142541;
+  --st-accent-blue: #2878E5;
+  --st-electric-blue: #3B82F6;
+  --st-bg: #F4F6FA;
+  --st-white: #FFFFFF;
+  --st-body: #536176;
+  --st-border: #E5EAF1;
+}
+
+@theme inline {
+  --color-navy: var(--st-navy);
+  --color-navy-secondary: var(--st-navy-secondary);
+  --color-accent-blue: var(--st-accent-blue);
+  --color-electric-blue: var(--st-electric-blue);
+  --color-surface: var(--st-bg);
+  --color-body: var(--st-body);
+  --color-border-subtle: var(--st-border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--st-white);
+  color: var(--st-navy);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle fintech grid pattern for dark sections */
+.bg-fintech-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal carousels & filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
