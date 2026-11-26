@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# SimpleTech Payments — Corporate Website
 
-## Getting Started
+Static corporate website for **SimpleTech Payments**, a payment technology and POS solutions company serving businesses across Canada.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js (App Router, `output: 'export'`)
+- **Language:** JavaScript ES6+ / JSX
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React
+- **Animations:** Framer Motion
+- **Gallery:** Swiper
+- **Forms:** React Hook Form + Zod (`mailto:` static submission)
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Static Build
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The static website is generated into the `out/` directory and can be deployed to any static host (Vercel, Netlify, Cloudflare Pages, AWS S3, GitHub Pages, or Nginx).
 
-## Learn More
+## Updating Content
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Products & Categories:** Edit `src/data/products.js`
+- **Contact Info, Email & Navigation:** Edit `src/config/site.js`
+- **Industry Solutions:** Edit `src/data/solutions.js`
+- **Services:** Edit `src/data/services.js`
