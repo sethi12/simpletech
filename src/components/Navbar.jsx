@@ -13,6 +13,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
@@ -20,6 +21,15 @@ export default function Navbar() {
   useEffect(() => {
     setDropdownOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -40,20 +50,32 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-[#E5EAF1] bg-white/95 shadow-xs backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 lg:h-[72px] lg:px-8">
+      <header
+        id="site-header"
+        className={cn(
+          "fixed left-0 right-0 top-0 z-40 transition-all duration-300",
+          scrolled ? "px-3 pt-3 sm:px-6" : "px-0 pt-0"
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-300",
+            scrolled
+              ? "h-14 max-w-5xl rounded-full border border-[#BFDFFF]/80 bg-white/85 px-5 shadow-[0_14px_40px_rgba(21,101,232,0.12)] backdrop-blur-xl sm:px-6"
+              : "h-16 max-w-7xl border-b border-[#BFDFFF]/50 bg-white/85 px-5 backdrop-blur-md sm:px-6 lg:h-[72px] lg:px-8"
+          )}
+        >
           <Link
             href="/"
-            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:rounded-lg"
+            className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565E8]"
           >
             <img
               src="/logo/simpletech-mark.svg"
               alt="SimpleTech Payments logo"
-              className="h-8 w-8 sm:h-9 sm:w-9"
+              className="h-8 w-8"
             />
-            <span className="text-base font-bold tracking-tight text-[#101C32] sm:text-lg">
-              SimpleTech{" "}
-              <span className="font-semibold text-[#2878E5]">Payments</span>
+            <span className="font-display text-base font-bold tracking-tight text-[#0A0A0A] sm:text-lg">
+              SimpleTech <span className="font-semibold text-[#1565E8]">Payments</span>
             </span>
           </Link>
 
@@ -79,10 +101,10 @@ export default function Navbar() {
                       aria-expanded={dropdownOpen}
                       aria-haspopup="true"
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                        "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                         isActive
-                          ? "bg-[#F4F6FA] text-[#2878E5]"
-                          : "text-[#536176] hover:bg-[#F4F6FA] hover:text-[#101C32]"
+                          ? "bg-[#F0F7FF] text-[#1565E8]"
+                          : "text-[#0A0A0A]/80 hover:bg-[#F0F7FF] hover:text-[#1565E8]"
                       )}
                     >
                       <span>{item.label}</span>
@@ -104,19 +126,19 @@ export default function Navbar() {
                           transition={{ duration: 0.16, ease: "easeOut" }}
                           className="absolute left-0 top-full pt-2"
                         >
-                          <div className="w-72 rounded-xl border border-[#E5EAF1] bg-white p-2 shadow-xl shadow-[#101C32]/10">
+                          <div className="glass-card w-72 p-2">
                             {item.dropdown.map((sub) => (
                               <Link
                                 key={sub.label}
                                 href={sub.href}
                                 onClick={() => setDropdownOpen(false)}
-                                className="block rounded-lg p-3 transition-colors hover:bg-[#F4F6FA]"
+                                className="block rounded-2xl p-3 transition-colors hover:bg-[#F0F7FF]"
                               >
-                                <p className="text-sm font-semibold text-[#101C32]">
+                                <p className="text-sm font-semibold text-[#0A0A0A]">
                                   {sub.label}
                                 </p>
                                 {sub.description && (
-                                  <p className="mt-0.5 text-xs leading-relaxed text-[#536176]">
+                                  <p className="mt-0.5 text-xs leading-relaxed text-[#4A5568]">
                                     {sub.description}
                                   </p>
                                 )}
@@ -135,10 +157,10 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                    "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-[#F4F6FA] text-[#2878E5]"
-                      : "text-[#536176] hover:bg-[#F4F6FA] hover:text-[#101C32]"
+                      ? "bg-[#F0F7FF] text-[#1565E8]"
+                      : "text-[#0A0A0A]/80 hover:bg-[#F0F7FF] hover:text-[#1565E8]"
                   )}
                 >
                   {item.label}
@@ -149,8 +171,8 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/contact"
-              className="hidden items-center gap-1.5 rounded-lg bg-[#2878E5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#2878E5]/20 transition-all hover:bg-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 sm:inline-flex"
+              href="/contact/"
+              className="hidden items-center gap-1.5 rounded-full bg-[#1565E8] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(21,101,232,0.28)] transition-all hover:bg-[#0B3D91] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565E8] focus-visible:ring-offset-2 sm:inline-flex"
             >
               <span>Get in Touch</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -159,7 +181,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5EAF1] bg-white text-[#101C32] transition-colors hover:bg-[#F4F6FA] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#BFDFFF] bg-white text-[#0A0A0A] transition-colors hover:bg-[#F0F7FF] lg:hidden"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
             >

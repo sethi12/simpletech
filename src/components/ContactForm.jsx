@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, CheckCircle2, AlertCircle, ExternalLink } from "lucide-react";
+import { Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,7 @@ const contactSchema = z.object({
   message: z
     .string()
     .min(10, "Please provide a brief message (at least 10 characters)."),
+  _gotcha: z.string().optional(),
   consent: z.literal(true, {
     errorMap: () => ({
       message: "Please confirm you agree to be contacted regarding your inquiry.",
@@ -30,7 +31,8 @@ const contactSchema = z.object({
 });
 
 export default function ContactForm() {
-  const [mailtoUrl, setMailtoUrl] = useState(null);
+  const [status, setStatus] = useState("idle"); // idle | success | error
+  const [errorMsg, setErrorMsg] = useState("");
 
   const {
     register,
@@ -48,107 +50,117 @@ export default function ContactForm() {
       businessType: "",
       inquiryType: "Sales Inquiry",
       message: "",
+      _gotcha: "",
       consent: false,
     },
   });
 
-  const onSubmit = (data) => {
-    const recipient =
-      data.inquiryType === "Technical Support"
-        ? siteConfig.contact.supportEmail
-        : data.inquiryType === "Sales Inquiry"
-          ? siteConfig.contact.salesEmail
-          : siteConfig.contact.email;
+  const onSubmit = async (data) => {
+    // Honeypot check
+    if (data._gotcha) {
+      setStatus("success");
+      reset();
+      return;
+    }
 
-    const subject = encodeURIComponent(
-      `[${data.inquiryType}] ${data.businessName} — ${data.fullName}`
-    );
+    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
-    const body = encodeURIComponent(
-      [
-        `Name: ${data.fullName}`,
-        `Business Name: ${data.businessName}`,
-        `Email: ${data.email}`,
-        `Phone: ${data.phone}`,
-        `Province / Territory: ${data.province}`,
-        `Business Type: ${data.businessType}`,
-        `Inquiry Type: ${data.inquiryType}`,
-        "",
-        "Message:",
-        data.message,
-      ].join("\n")
-    );
+    if (!endpoint) {
+      setStatus("error");
+      setErrorMsg(
+        "Form submission endpoint is not configured yet. Please set NEXT_PUBLIC_FORM_ENDPOINT."
+      );
+      return;
+    }
 
-    const url = `mailto:${recipient}?subject=${subject}&body=${body}`;
-    setMailtoUrl(url);
-    window.location.href = url;
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          fullName: data.fullName,
+          businessName: data.businessName,
+          email: data.email,
+          phone: data.phone,
+          province: data.province,
+          businessType: data.businessType,
+          inquiryType: data.inquiryType,
+          message: data.message,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Unable to send inquiry right now. Please try again.");
+      }
+
+      setStatus("success");
+      setErrorMsg("");
+      reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while sending your inquiry."
+      );
+    }
   };
 
   const inputBase =
-    "mt-1.5 min-h-[48px] w-full rounded-xl border bg-white px-4 py-3 text-base text-[#101C32] placeholder:text-slate-400 transition-colors focus:border-[#2878E5] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20 sm:text-sm";
+    "mt-1.5 min-h-[48px] w-full rounded-2xl border bg-white px-4 py-3 text-base text-[#0A0A0A] placeholder:text-slate-400 transition-colors focus:border-[#1565E8] focus:outline-none focus:ring-2 focus:ring-[#1565E8]/20 sm:text-sm";
 
   return (
-    <div className="rounded-2xl border border-[#E5EAF1] bg-white p-5 shadow-sm sm:p-8">
+    <div className="glass-card p-5 sm:p-8">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-[#101C32]">Send Us an Inquiry</h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#536176]">
-          Complete the form below to prepare an email to our team in your default
-          email client. No data is stored on this static website.
+        <h2 className="font-display text-2xl font-bold text-[#0A0A0A]">
+          Send Us an Inquiry
+        </h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#4A5568]">
+          Complete the form below and our team will follow up with you.
         </p>
       </div>
 
-      {mailtoUrl && (
+      {status === "success" && (
         <div
           role="status"
-          className="mb-6 rounded-xl border border-[#2878E5]/30 bg-[#F4F6FA] p-4 text-sm text-[#101C32]"
+          className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
         >
-          <div className="flex items-start gap-3">
-            <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#2878E5]"
-              aria-hidden="true"
-            />
-            <div className="flex-1">
-              <p className="font-semibold">Your email draft is ready</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#536176]">
-                Your browser should open your default mail application with your
-                inquiry details pre-filled. If it did not open automatically, click
-                the link below or email us directly at{" "}
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="font-medium text-[#2878E5] underline"
-                >
-                  {siteConfig.contact.email}
-                </a>
-                .
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <a
-                  href={mailtoUrl}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#2878E5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6]"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Open Email Client</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMailtoUrl(null);
-                    reset();
-                  }}
-                  className="min-h-[44px] px-2 text-xs font-medium text-[#536176] hover:text-[#101C32]"
-                >
-                  Clear Form
-                </button>
-              </div>
-            </div>
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">Thank you for contacting SimpleTech Payments.</p>
+            <p className="mt-1 text-xs text-emerald-800">
+              Your inquiry has been submitted and our team will respond shortly.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {status === "error" && (
+        <div
+          role="alert"
+          className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-950"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">Could not submit form</p>
+            <p className="mt-1 text-xs text-red-800">{errorMsg}</p>
           </div>
         </div>
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+        {/* Honeypot field for spam protection */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="_gotcha">Leave this field empty</label>
+          <input id="_gotcha" type="text" tabIndex={-1} autoComplete="off" {...register("_gotcha")} />
+        </div>
+
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="fullName" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="fullName" className="block text-sm font-medium text-[#0A0A0A]">
               Full Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -157,7 +169,7 @@ export default function ContactForm() {
               autoComplete="name"
               placeholder="Alex Tremblay"
               {...register("fullName")}
-              className={cn(inputBase, errors.fullName ? "border-red-400" : "border-[#E5EAF1]")}
+              className={cn(inputBase, errors.fullName ? "border-red-400" : "border-[#BFDFFF]")}
             />
             {errors.fullName && (
               <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
@@ -168,7 +180,7 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="businessName" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="businessName" className="block text-sm font-medium text-[#0A0A0A]">
               Business Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -179,7 +191,7 @@ export default function ContactForm() {
               {...register("businessName")}
               className={cn(
                 inputBase,
-                errors.businessName ? "border-red-400" : "border-[#E5EAF1]"
+                errors.businessName ? "border-red-400" : "border-[#BFDFFF]"
               )}
             />
             {errors.businessName && (
@@ -193,7 +205,7 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="email" className="block text-sm font-medium text-[#0A0A0A]">
               Email <span className="text-red-500">*</span>
             </label>
             <input
@@ -203,7 +215,7 @@ export default function ContactForm() {
               autoComplete="email"
               placeholder="you@yourbusiness.ca"
               {...register("email")}
-              className={cn(inputBase, errors.email ? "border-red-400" : "border-[#E5EAF1]")}
+              className={cn(inputBase, errors.email ? "border-red-400" : "border-[#BFDFFF]")}
             />
             {errors.email && (
               <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
@@ -214,7 +226,7 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="phone" className="block text-sm font-medium text-[#0A0A0A]">
               Phone <span className="text-red-500">*</span>
             </label>
             <input
@@ -224,7 +236,7 @@ export default function ContactForm() {
               autoComplete="tel"
               placeholder="(416) 555-0140"
               {...register("phone")}
-              className={cn(inputBase, errors.phone ? "border-red-400" : "border-[#E5EAF1]")}
+              className={cn(inputBase, errors.phone ? "border-red-400" : "border-[#BFDFFF]")}
             />
             {errors.phone && (
               <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600">
@@ -237,13 +249,13 @@ export default function ContactForm() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <div>
-            <label htmlFor="province" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="province" className="block text-sm font-medium text-[#0A0A0A]">
               Province / Territory <span className="text-red-500">*</span>
             </label>
             <select
               id="province"
               {...register("province")}
-              className={cn(inputBase, errors.province ? "border-red-400" : "border-[#E5EAF1]")}
+              className={cn(inputBase, errors.province ? "border-red-400" : "border-[#BFDFFF]")}
             >
               <option value="">Select province</option>
               {siteConfig.provinces.map((prov) => (
@@ -261,7 +273,7 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="businessType" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="businessType" className="block text-sm font-medium text-[#0A0A0A]">
               Business Type <span className="text-red-500">*</span>
             </label>
             <select
@@ -269,7 +281,7 @@ export default function ContactForm() {
               {...register("businessType")}
               className={cn(
                 inputBase,
-                errors.businessType ? "border-red-400" : "border-[#E5EAF1]"
+                errors.businessType ? "border-red-400" : "border-[#BFDFFF]"
               )}
             >
               <option value="">Select type</option>
@@ -288,7 +300,7 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="inquiryType" className="block text-sm font-medium text-[#101C32]">
+            <label htmlFor="inquiryType" className="block text-sm font-medium text-[#0A0A0A]">
               Inquiry Type <span className="text-red-500">*</span>
             </label>
             <select
@@ -296,7 +308,7 @@ export default function ContactForm() {
               {...register("inquiryType")}
               className={cn(
                 inputBase,
-                errors.inquiryType ? "border-red-400" : "border-[#E5EAF1]"
+                errors.inquiryType ? "border-red-400" : "border-[#BFDFFF]"
               )}
             >
               {siteConfig.inquiryTypes.map((it) => (
@@ -315,7 +327,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-[#101C32]">
+          <label htmlFor="message" className="block text-sm font-medium text-[#0A0A0A]">
             Message <span className="text-red-500">*</span>
           </label>
           <textarea
@@ -324,8 +336,8 @@ export default function ContactForm() {
             placeholder="Tell us about your business, the number of terminals or POS stations you are considering, and how we can help..."
             {...register("message")}
             className={cn(
-              "mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-base text-[#101C32] placeholder:text-slate-400 transition-colors focus:border-[#2878E5] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20 sm:text-sm",
-              errors.message ? "border-red-400" : "border-[#E5EAF1]"
+              "mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-base text-[#0A0A0A] placeholder:text-slate-400 transition-colors focus:border-[#1565E8] focus:outline-none focus:ring-2 focus:ring-[#1565E8]/20 sm:text-sm",
+              errors.message ? "border-red-400" : "border-[#BFDFFF]"
             )}
           />
           {errors.message && (
@@ -337,16 +349,16 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-[#536176]">
+          <label className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-[#4A5568]">
             <input
               type="checkbox"
               {...register("consent")}
-              className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#E5EAF1] text-[#2878E5] focus:ring-[#3B82F6]"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-[#BFDFFF] text-[#1565E8] focus:ring-[#1565E8]"
             />
             <span>
               I agree that SimpleTech Payments may use the contact information I
-              provide via email to respond to this inquiry in accordance with the{" "}
-              <a href="/privacy" className="font-medium text-[#2878E5] underline">
+              provide to respond to this inquiry in accordance with the{" "}
+              <a href="/privacy/" className="font-medium text-[#1565E8] underline">
                 Privacy Policy
               </a>
               .
@@ -363,10 +375,10 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#2878E5] px-6 py-3.5 text-base font-semibold text-white shadow-sm shadow-[#2878E5]/20 transition-all hover:bg-[#3B82F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 sm:w-auto sm:text-sm"
+          className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#1565E8] px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_30px_rgba(21,101,232,0.28)] transition-all hover:bg-[#0B3D91] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565E8] focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto sm:text-sm"
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
-          <span>Compose Inquiry Email</span>
+          <span>{isSubmitting ? "Sending..." : "Submit Inquiry"}</span>
         </button>
       </form>
     </div>

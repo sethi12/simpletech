@@ -8,24 +8,24 @@ export const industriesHome = [
     title: "Restaurants & Cafés",
     description:
       "Streamline tableside payments, counter orders, and tip workflows with fast wireless terminals and POS setups.",
-    image: "/images/industries/restaurant-pos.webp",
-    href: "/solutions#restaurants",
+    image: "/images/generated/restaurant-cafe-desktop.webp",
+    href: "/solutions/#restaurants",
   },
   {
     id: "retail",
     title: "Retail Businesses",
     description:
       "Keep checkout lines moving with dependable countertop terminals, barcode-ready POS stations, and clear reporting.",
-    image: "/images/industries/retail-payment.webp",
-    href: "/solutions#retail",
+    image: "/images/generated/retail-checkout-desktop.webp",
+    href: "/solutions/#retail",
   },
   {
     id: "hospitality",
     title: "Hospitality",
     description:
       "Deliver smooth check-in, lounge, and room-service payment experiences tailored for hotels and venues.",
-    image: "/images/banners/about-company.webp",
-    href: "/solutions#hospitality",
+    image: "/images/generated/hospitality-hotel-desktop.webp",
+    href: "/solutions/#hospitality",
   },
   {
     id: "events",
@@ -33,7 +33,7 @@ export const industriesHome = [
     description:
       "Accept contactless and card payments anywhere on site with portable wireless terminals for concerts and festivals.",
     image: "/images/industries/event-payments.webp",
-    href: "/solutions#events",
+    href: "/solutions/#events",
   },
 ];
 

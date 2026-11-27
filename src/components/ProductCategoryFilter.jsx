@@ -23,10 +23,10 @@ export default function ProductCategoryFilter({
             aria-selected={isActive}
             onClick={() => onSelectCategory(category)}
             className={cn(
-              "min-h-[44px] shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]",
+              "min-h-[44px] shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1565E8]",
               isActive
-                ? "bg-[#101C32] text-white shadow-sm"
-                : "border border-[#E5EAF1] bg-white text-[#536176] hover:border-[#2878E5]/40 hover:text-[#101C32]"
+                ? "bg-[#1565E8] text-white shadow-[0_8px_22px_rgba(21,101,232,0.28)]"
+                : "border border-[#BFDFFF] bg-white text-[#0A0A0A] hover:border-[#1565E8] hover:bg-[#F0F7FF]"
             )}
           >
             {category}

@@ -16,7 +16,7 @@ export default function ProductGallery({ images = [], productName }) {
 
   return (
     <div className="space-y-3 sm:space-y-4">
-      <div className="overflow-hidden rounded-2xl border border-[#E5EAF1] bg-[#F4F6FA]">
+      <div className="overflow-hidden rounded-3xl border border-[#BFDFFF] bg-[#F0F7FF] shadow-[0_20px_50px_rgba(21,101,232,0.08)]">
         <Swiper
           modules={[Navigation, Pagination, Keyboard]}
           spaceBetween={16}
@@ -48,10 +48,10 @@ export default function ProductGallery({ images = [], productName }) {
               onClick={() => swiperInstance?.slideTo(idx)}
               aria-label={`View image ${idx + 1} of ${productName}`}
               className={cn(
-                "min-h-[44px] shrink-0 overflow-hidden rounded-xl border-2 bg-[#F4F6FA] transition-all",
+                "min-h-[44px] shrink-0 overflow-hidden rounded-2xl border-2 bg-[#F0F7FF] transition-all",
                 activeIndex === idx
-                  ? "border-[#2878E5] ring-2 ring-[#2878E5]/20"
-                  : "border-[#E5EAF1] opacity-75 hover:opacity-100"
+                  ? "border-[#1565E8] ring-2 ring-[#1565E8]/25"
+                  : "border-[#BFDFFF] opacity-75 hover:opacity-100"
               )}
             >
               <img

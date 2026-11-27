@@ -1,5 +1,5 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
-import SectionHeading from "@/components/SectionHeading";
+import AnimatedPageHeader from "@/components/AnimatedPageHeader";
 import ServiceCard from "@/components/ServiceCard";
 import ContactCTA from "@/components/ContactCTA";
 import AnimatedSection from "@/components/AnimatedSection";
@@ -17,15 +17,19 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-[#E5EAF1] bg-[#F4F6FA] py-10 sm:py-14 lg:py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[#BFDFFF]/60 bg-gradient-to-b from-[#FFFFFF] to-[#F0F7FF] pb-12 pt-24 sm:pb-16 sm:pt-28">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#BFDFFF]/40 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
               { label: "Services" },
             ]}
           />
-          <SectionHeading
+          <AnimatedPageHeader
             eyebrow="Our Services"
             title="Practical Services That Support Every Transaction."
             description="Beyond hardware, SimpleTech Payments helps Canadian businesses with merchant onboarding, POS integration, terminal setup, and ongoing technical support."

@@ -30,15 +30,15 @@ export default function ProductGrid({ products }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E5EAF1] pb-6 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E2EAF5] pb-6 sm:flex-row sm:items-center">
         <ProductCategoryFilter
           categories={productCategories}
           activeCategory={activeCategory}
           onSelectCategory={setActiveCategory}
         />
-        <p className="text-sm text-[#536176]">
+        <p className="text-sm text-[#4B5563]">
           Showing{" "}
-          <span className="font-semibold text-[#101C32]">
+          <span className="font-semibold text-[#0A0A0A]">
             {filteredProducts.length}
           </span>{" "}
           {filteredProducts.length === 1 ? "item" : "items"}
@@ -46,14 +46,14 @@ export default function ProductGrid({ products }) {
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className="rounded-2xl border border-[#E5EAF1] bg-[#F4F6FA] p-12 text-center">
-          <p className="text-base font-medium text-[#101C32]">
+        <div className="rounded-2xl border border-[#E2EAF5] bg-[#F0F7FF] p-12 text-center">
+          <p className="text-base font-medium text-[#0A0A0A]">
             No products found in this category.
           </p>
           <button
             type="button"
             onClick={() => setActiveCategory("All Products")}
-            className="mt-4 text-sm font-semibold text-[#2878E5] hover:underline"
+            className="mt-4 text-sm font-semibold text-[#1565E8] hover:underline"
           >
             View all products
           </button>

@@ -20,37 +20,37 @@ export const featuredCategories = [
     id: "portable",
     name: "Portable Payment Terminals",
     categoryFilter: "Portable Terminals",
-    image: "/images/products/portable-terminal.webp",
+    image: "/images/generated/portable-terminal-desktop.webp",
     description:
       "Wireless handheld payment terminals built for tableside service, delivery, and mobile checkout.",
-    href: "/products?category=Portable%20Terminals",
+    href: "/products/?category=Portable%20Terminals",
   },
   {
     id: "countertop",
     name: "Countertop Payment Terminals",
     categoryFilter: "Countertop Terminals",
-    image: "/images/products/countertop-terminal.webp",
+    image: "/images/generated/countertop-terminal-desktop.webp",
     description:
       "Dedicated wired and wireless countertop terminals designed for fast, reliable front-counter checkout.",
-    href: "/products?category=Countertop%20Terminals",
+    href: "/products/?category=Countertop%20Terminals",
   },
   {
     id: "smart-pos",
     name: "Smart POS Terminals",
     categoryFilter: "Smart POS",
-    image: "/images/products/smart-pos-terminal.webp",
+    image: "/images/generated/smart-pos-terminal-desktop.webp",
     description:
       "All-in-one touchscreen smart terminals combining payment acceptance with business apps.",
-    href: "/products?category=Smart%20POS",
+    href: "/products/?category=Smart%20POS",
   },
   {
     id: "complete-pos",
     name: "Complete POS Systems",
     categoryFilter: "Complete POS Systems",
-    image: "/images/products/complete-pos-system.webp",
+    image: "/images/generated/complete-pos-system-desktop.webp",
     description:
       "Full workstation setups with touchscreen displays, receipt printers, cash drawers, and terminals.",
-    href: "/products?category=Complete%20POS%20Systems",
+    href: "/products/?category=Complete%20POS%20Systems",
   },
 ];
 
@@ -60,10 +60,10 @@ export const products = [
     name: "SimpleTech Move Pro (Sample)",
     category: "Portable Terminals",
     badge: "Sample Product",
-    image: "/images/products/portable-terminal.webp",
+    image: "/images/generated/portable-terminal-desktop.webp",
     gallery: [
-      "/images/products/portable-terminal.webp",
-      "/images/banners/hero-payment-terminal.webp",
+      "/images/generated/portable-terminal-desktop.webp",
+      "/images/generated/restaurant-cafe-desktop.webp",
     ],
     shortDescription:
       "A compact wireless handheld payment terminal designed for flexible tableside, patio, and mobile checkout environments.",
@@ -101,10 +101,10 @@ export const products = [
     name: "SimpleTech Counter One (Sample)",
     category: "Countertop Terminals",
     badge: "Sample Product",
-    image: "/images/products/countertop-terminal.webp",
+    image: "/images/generated/countertop-terminal-desktop.webp",
     gallery: [
-      "/images/products/countertop-terminal.webp",
-      "/images/products/portable-terminal.webp",
+      "/images/generated/countertop-terminal-desktop.webp",
+      "/images/generated/retail-checkout-desktop.webp",
     ],
     shortDescription:
       "A dependable countertop payment terminal built for high-volume retail checkouts and front-desk environments.",
@@ -142,10 +142,10 @@ export const products = [
     name: "SimpleTech Smart Touch (Sample)",
     category: "Smart POS",
     badge: "Sample Product",
-    image: "/images/products/smart-pos-terminal.webp",
+    image: "/images/generated/smart-pos-terminal-desktop.webp",
     gallery: [
-      "/images/products/smart-pos-terminal.webp",
-      "/images/products/complete-pos-system.webp",
+      "/images/generated/smart-pos-terminal-desktop.webp",
+      "/images/generated/complete-pos-system-desktop.webp",
     ],
     shortDescription:
       "An all-in-one Android-style smart POS terminal with a generous touchscreen and integrated payment acceptance.",
@@ -183,10 +183,10 @@ export const products = [
     name: "SimpleTech Station Complete (Sample)",
     category: "Complete POS Systems",
     badge: "Sample Product",
-    image: "/images/products/complete-pos-system.webp",
+    image: "/images/generated/complete-pos-system-desktop.webp",
     gallery: [
-      "/images/products/complete-pos-system.webp",
-      "/images/industries/restaurant-pos.webp",
+      "/images/generated/complete-pos-system-desktop.webp",
+      "/images/generated/restaurant-cafe-desktop.webp",
     ],
     shortDescription:
       "A complete countertop POS workstation featuring a touchscreen terminal, receipt printer, cash drawer, and payment device.",

@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="bg-white py-12 sm:py-16">
+    <section className="bg-white pb-16 pt-24 sm:pb-20 sm:pt-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -26,14 +26,14 @@ export default function TermsPage() {
           description={`General terms governing use of the ${siteConfig.name} informational website.`}
         />
 
-        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#536176]">
+        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#4B5563]">
           <p>
             The content on this website is provided for general informational and
             promotional purposes regarding {siteConfig.name} payment terminals,
             POS systems, and merchant services in Canada.
           </p>
           <div>
-            <h2 className="text-lg font-semibold text-[#101C32]">
+            <h2 className="text-lg font-semibold text-[#0A0A0A]">
               Illustrative Product Information
             </h2>
             <p className="mt-2">
@@ -44,14 +44,14 @@ export default function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-[#101C32]">
+            <h2 className="text-lg font-semibold text-[#0A0A0A]">
               Contact
             </h2>
             <p className="mt-2">
               For questions regarding these terms, reach out to{" "}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="font-medium text-[#2878E5] underline"
+                className="font-medium text-[#1565E8] underline"
               >
                 {siteConfig.contact.email}
               </a>

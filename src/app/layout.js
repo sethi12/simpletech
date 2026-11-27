@@ -1,8 +1,18 @@
-import { Inter } from "next/font/google";
+import { Sora, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
+import OpeningIntro from "@/components/three/OpeningIntro";
+import GlobalTerminalOverlay from "@/components/three/GlobalTerminalOverlay";
 import { siteConfig } from "@/config/site";
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,14 +34,6 @@ export const metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/images/banners/hero-payment-terminal.webp",
-        width: 1376,
-        height: 768,
-        alt: "SimpleTech Payments — Payment Technology Built for Business",
-      },
-    ],
   },
   alternates: {
     canonical: "/",
@@ -45,26 +47,24 @@ const organizationSchema = {
   url: siteConfig.url,
   description: siteConfig.description,
   areaServed: "CA",
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: siteConfig.contact.email,
-    telephone: siteConfig.contact.phone,
-    contactType: "customer service",
-    areaServed: "CA",
-  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-CA" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-white text-[#101C32]">
+    <html lang="en-CA" className={`${sora.variable} ${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#0A0A0A]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SmoothScrollProvider>
+          <OpeningIntro />
+          <GlobalTerminalOverlay />
+          <ScrollProgressBar />
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
