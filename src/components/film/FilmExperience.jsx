@@ -56,7 +56,7 @@ const HOW_STEPS = [
     step: "04",
     title: "POS",
     screen: "Approved",
-    bgImage: "/images/generated/complete-pos-system-desktop.webp",
+    bgImage: "/images/clover/clover-station-duo.webp",
     description:
       "Connect payments with compatible POS workflows and built-in thermal receipt printing.",
   },
@@ -295,9 +295,8 @@ export default function FilmExperience() {
               key={st.key}
               src={st.bgImage}
               alt={`${st.title} payment environment`}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                activeHowIdx === idx ? "opacity-100" : "opacity-0"
-              }`}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${activeHowIdx === idx ? "opacity-100" : "opacity-0"
+                }`}
             />
           ))}
           {/* Subtle light tint without blur so background photos stay sharp and clearly visible */}
@@ -329,11 +328,10 @@ export default function FilmExperience() {
                           setActiveHowIdx(idx);
                           setSceneKey(st.key);
                         }}
-                        className={`min-h-[44px] rounded-2xl px-2 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                          activeHowIdx === idx
+                        className={`min-h-[44px] rounded-2xl px-2 py-2 text-xs font-semibold transition-all sm:text-sm ${activeHowIdx === idx
                             ? "bg-[#1565E8] text-white shadow-[0_8px_20px_rgba(21,101,232,0.28)]"
                             : "bg-[#F0F7FF] text-[#0A0A0A] hover:bg-[#BFDFFF]/50"
-                        }`}
+                          }`}
                       >
                         {st.title}
                       </button>

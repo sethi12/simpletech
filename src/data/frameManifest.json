@@ -1,20 +1,5 @@
 {
   "desktop": [
-    "/desktop/ezgif-frame-001.jpg",
-    "/desktop/ezgif-frame-002.jpg",
-    "/desktop/ezgif-frame-003.jpg",
-    "/desktop/ezgif-frame-004.jpg",
-    "/desktop/ezgif-frame-005.jpg",
-    "/desktop/ezgif-frame-006.jpg",
-    "/desktop/ezgif-frame-007.jpg",
-    "/desktop/ezgif-frame-008.jpg",
-    "/desktop/ezgif-frame-009.jpg",
-    "/desktop/ezgif-frame-010.jpg",
-    "/desktop/ezgif-frame-011.jpg",
-    "/desktop/ezgif-frame-012.jpg",
-    "/desktop/ezgif-frame-013.jpg",
-    "/desktop/ezgif-frame-014.jpg",
-    "/desktop/ezgif-frame-015.jpg",
     "/desktop/ezgif-frame-016.jpg",
     "/desktop/ezgif-frame-017.jpg",
     "/desktop/ezgif-frame-018.jpg",
@@ -242,21 +227,6 @@
     "/desktop/ezgif-frame-240.jpg"
   ],
   "mobile": [
-    "/mobile/ezgif-frame-001.jpg",
-    "/mobile/ezgif-frame-002.jpg",
-    "/mobile/ezgif-frame-003.jpg",
-    "/mobile/ezgif-frame-004.jpg",
-    "/mobile/ezgif-frame-005.jpg",
-    "/mobile/ezgif-frame-006.jpg",
-    "/mobile/ezgif-frame-007.jpg",
-    "/mobile/ezgif-frame-008.jpg",
-    "/mobile/ezgif-frame-009.jpg",
-    "/mobile/ezgif-frame-010.jpg",
-    "/mobile/ezgif-frame-011.jpg",
-    "/mobile/ezgif-frame-012.jpg",
-    "/mobile/ezgif-frame-013.jpg",
-    "/mobile/ezgif-frame-014.jpg",
-    "/mobile/ezgif-frame-015.jpg",
     "/mobile/ezgif-frame-016.jpg",
     "/mobile/ezgif-frame-017.jpg",
     "/mobile/ezgif-frame-018.jpg",
@@ -483,5 +453,5 @@
     "/mobile/ezgif-frame-239.jpg",
     "/mobile/ezgif-frame-240.jpg"
   ],
-  "generatedAt": "2026-11-27T21:13:13.755Z"
+  "generatedAt": "2026-11-30T20:25:55.423Z"
 }

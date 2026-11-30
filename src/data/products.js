@@ -20,7 +20,7 @@ export const featuredCategories = [
     id: "portable",
     name: "Portable Payment Terminals",
     categoryFilter: "Portable Terminals",
-    image: "/images/generated/portable-terminal-desktop.webp",
+    image: "/images/clover/clover-flex.webp",
     description:
       "Wireless handheld payment terminals built for tableside service, delivery, and mobile checkout.",
     href: "/products/?category=Portable%20Terminals",
@@ -29,7 +29,7 @@ export const featuredCategories = [
     id: "countertop",
     name: "Countertop Payment Terminals",
     categoryFilter: "Countertop Terminals",
-    image: "/images/generated/countertop-terminal-desktop.webp",
+    image: "/images/clover/clover-compact.webp",
     description:
       "Dedicated wired and wireless countertop terminals designed for fast, reliable front-counter checkout.",
     href: "/products/?category=Countertop%20Terminals",
@@ -38,7 +38,7 @@ export const featuredCategories = [
     id: "smart-pos",
     name: "Smart POS Terminals",
     categoryFilter: "Smart POS",
-    image: "/images/generated/smart-pos-terminal-desktop.webp",
+    image: "/images/clover/clover-mini.webp",
     description:
       "All-in-one touchscreen smart terminals combining payment acceptance with business apps.",
     href: "/products/?category=Smart%20POS",
@@ -47,7 +47,7 @@ export const featuredCategories = [
     id: "complete-pos",
     name: "Complete POS Systems",
     categoryFilter: "Complete POS Systems",
-    image: "/images/generated/complete-pos-system-desktop.webp",
+    image: "/images/clover/clover-station-duo.webp",
     description:
       "Full workstation setups with touchscreen displays, receipt printers, cash drawers, and terminals.",
     href: "/products/?category=Complete%20POS%20Systems",
@@ -60,10 +60,10 @@ export const products = [
     name: "SimpleTech Move Pro (Sample)",
     category: "Portable Terminals",
     badge: "Sample Product",
-    image: "/images/generated/portable-terminal-desktop.webp",
+    image: "/images/clover/clover-flex.webp",
     gallery: [
-      "/images/generated/portable-terminal-desktop.webp",
-      "/images/generated/restaurant-cafe-desktop.webp",
+      "/images/clover/clover-flex.webp",
+      "/images/clover/IMG_3937.JPG",
     ],
     shortDescription:
       "A compact wireless handheld payment terminal designed for flexible tableside, patio, and mobile checkout environments.",
@@ -101,10 +101,10 @@ export const products = [
     name: "SimpleTech Counter One (Sample)",
     category: "Countertop Terminals",
     badge: "Sample Product",
-    image: "/images/generated/countertop-terminal-desktop.webp",
+    image: "/images/clover/clover-compact.webp",
     gallery: [
-      "/images/generated/countertop-terminal-desktop.webp",
-      "/images/generated/retail-checkout-desktop.webp",
+      "/images/clover/clover-compact.webp",
+      "/images/clover/clover-mini.webp",
     ],
     shortDescription:
       "A dependable countertop payment terminal built for high-volume retail checkouts and front-desk environments.",
@@ -142,10 +142,10 @@ export const products = [
     name: "SimpleTech Smart Touch (Sample)",
     category: "Smart POS",
     badge: "Sample Product",
-    image: "/images/generated/smart-pos-terminal-desktop.webp",
+    image: "/images/clover/clover-mini.webp",
     gallery: [
-      "/images/generated/smart-pos-terminal-desktop.webp",
-      "/images/generated/complete-pos-system-desktop.webp",
+      "/images/clover/clover-mini.webp",
+      "/images/clover/clover-flex.webp",
     ],
     shortDescription:
       "An all-in-one Android-style smart POS terminal with a generous touchscreen and integrated payment acceptance.",
@@ -183,10 +183,10 @@ export const products = [
     name: "SimpleTech Station Complete (Sample)",
     category: "Complete POS Systems",
     badge: "Sample Product",
-    image: "/images/generated/complete-pos-system-desktop.webp",
+    image: "/images/clover/clover-station-duo.webp",
     gallery: [
-      "/images/generated/complete-pos-system-desktop.webp",
-      "/images/generated/restaurant-cafe-desktop.webp",
+      "/images/clover/clover-station-duo.webp",
+      "/images/clover/clover-mini.webp",
     ],
     shortDescription:
       "A complete countertop POS workstation featuring a touchscreen terminal, receipt printer, cash drawer, and payment device.",
@@ -224,10 +224,10 @@ export const products = [
     name: "SimpleTech Event Pro Kit (Sample)",
     category: "Portable Terminals",
     badge: "Sample Product",
-    image: "/images/industries/event-payments.webp",
+    image: "/images/clover/clover-go.webp",
     gallery: [
-      "/images/industries/event-payments.webp",
-      "/images/products/portable-terminal.webp",
+      "/images/clover/clover-go.webp",
+      "/images/clover/clover-flex.webp",
     ],
     shortDescription:
       "Multi-terminal wireless payment setup designed for concerts, festivals, pop-ups, and high-throughput event booths.",
@@ -262,10 +262,10 @@ export const products = [
     name: "Charging Docks & POS Accessories (Sample)",
     category: "Accessories",
     badge: "Sample Product",
-    image: "/images/products/countertop-terminal.webp",
+    image: "/images/clover/IMG_3937.JPG",
     gallery: [
-      "/images/products/countertop-terminal.webp",
-      "/images/products/complete-pos-system.webp",
+      "/images/clover/IMG_3937.JPG",
+      "/images/clover/clover-compact.webp",
     ],
     shortDescription:
       "Protective cases, multi-bay charging docks, thermal paper rolls, and counter stands to support daily terminal operations.",
